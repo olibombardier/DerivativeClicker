@@ -8,7 +8,7 @@ var player = deepObjCopy(startPlayer);
 var isActive = true;
 
 window.onfocus = function(){isActive = true;};
-window.onblur = function(){isActive=false;};
+window.onblur = function(){isActive = false;};
 
 //functions that add to variables
 function addMoney(money) {
@@ -285,8 +285,6 @@ function reset(tier) {
 				}
 			}
 			updateAll();
-			
-			ga('send', 'event', 'reset', 'click', 'reset'); //analytics
 		}
 	}
 }
@@ -311,6 +309,7 @@ function infiniReset(){
 
 //templates
 var moneyTableTemplate = _.template($("#moneyTableTemplate").html());
+var inventoryButtonTemplate = _.template($("#inventoryTemplate").html());
 var inventoryTemplate = _.template($("#inventoryTemplate").html());
 var row5Template = _.template($("#row5Template").html())
 var row6Template = _.template($("#row6Template").html())
@@ -319,6 +318,10 @@ var upgradesTemplate = _.template($("#upgradesTemplate").html());
 var statsTemplate = _.template($("#statsTemplate").html());
 var prestigeTemplate = _.template($("#prestigeTemplate").html());
 var infiniTemplate = _.template($("#infiniTemplate").html());
+
+function makeInventoryButton(params) {
+	
+}
 
 //functions that update stuff onscreen
 function updateMoney() {

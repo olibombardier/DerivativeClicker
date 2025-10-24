@@ -10,6 +10,11 @@ var startPlayer = {
 	proofsPerSecond: 0,
 	costPerProof: 5,
 	deriv1Money: 0.05,
+	storedClicks: 0,
+	minutesBetweenStoredClicks: 10,
+	inactivityBeforeStoredClicks: 60,
+	lastActivity: Date.now(),
+	lastSotre: Date.now(),
 	
 	/* main buildings: indexes
 	0: deriv1, 1: combinatorics, 2: computer, 3: high schooler, 4: mathematician

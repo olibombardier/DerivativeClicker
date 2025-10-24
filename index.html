@@ -7,32 +7,10 @@
 		<link href="tooltipster-noir.css" rel="stylesheet" type="text/css" />
 		<title>Derivative Clicker</title>
 		<meta charset="UTF-8">
-		<script>
-			(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-			(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-			m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-			})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-			
-			ga('create', 'UA-49821575-1', 'auto');
-			ga('send', 'pageview');
-		</script>
 	</head>
 <body>
 	<div id="container">
-		<div id="navbar"><a href="newplayer.html" target="_newtab">New Player Guide</a> | <a href="changelog.txt" target="_newtab">Changelog</a> | <a href="http://www.reddit.com/r/derivclicker/" target="_newtab">Subreddit</a> | <a href="https://github.com/gzgreg/DerivativeClicker/tree/gh-pages" target="_newtab">Github</a> | <a id="donateLink">Donate</a></div> 
-		<div id="donate">
-			I hope you're enjoying the game. As a student, your donations are greatly appreciated!<br />
-			<br />
-			<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_newtab" style="text-align: center;">
-				<input type="hidden" name="cmd" value="_s-xclick">
-				<input type="hidden" name="hosted_button_id" value="RMMXB8R5J8GX6">
-				<input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-				<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
-			</form>
-			<div><img src="img/bitcoin.png" /><span>&nbsp;187WQhKWeaBsav3phqnPbf1JoqkL3mjfdc</span></div><br />
-			<div><img src="img/dogecoin.png" /><span>&nbsp;D91Qq6FWtHF1GPYZ9Q27PKP7oC66Mnbb1G</span></div><br />
-			<button class="buttonLit" id="closeDonate">Close</button>
-		</div>
+		<div id="navbar"><a href="newplayer.html" target="_newtab">New Player Guide</a> | <a href="changelog.txt" target="_newtab">Changelog</a> | <a href="http://www.reddit.com/r/derivclicker/" target="_newtab">Subreddit</a> | <a href="https://github.com/olibombardier/DerivativeClicker/tree/gh-pages" target="_newtab">Github</a>
 		<h1 id="header">Derivative Clicker</h1>
 		<div id="infoContainer">
 			<div class="button" id="moneyButton"><h3 id="moneyButtonText">Click to gain money</h3></div>
@@ -103,6 +81,14 @@
 				<div id="numToBuyContainer"><p>Enter number to buy at once(currently <span id="currentNumToBuy" class="strong"></span>): <input type="number" id="numToBuy"><span class="buttonLit submitNumToBuy" onclick="getNumToBuy($('#numToBuy').val())">Submit</span></p>
 				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p></div>
 			</div>
+			<script type="text/template" id="inventoryButtonTemplate">
+				<td id="deriv1" class="button" onmousedown="buyBuilding(<%= buildingId %>)">
+					<h3><%= title %></h3>
+					<p><%= power %><%= unit %>/tick</p>
+					<p>costs $<%= costs %></p>
+					<p>Owned: <%= owned %> (<%= manual %>)</p>
+				</td>
+			</script>
 			<script type="text/template" id="inventoryTemplate">
 				<table id="inventoryTable">
 					<!--------- 
@@ -708,40 +694,14 @@
 	</div>
 	<p id="bottom">Version <span id="version"></span></p>
 	
-	<script src="js/libs/jquery-1.10.2.js"></script>
-	<script src="js/libs/jquery-ui-1.10.4.custom.min.js"></script>
-	<script src="js/libs/underscore-min.js"></script>
-	<script src="js/libs/highcharts/js/highcharts.js"></script>
-	<script src="js/libs/jquery.tooltipster.min.js"></script>
-	
 	<script src="js/building.js"></script>
-	<script src="//cdn.jsdelivr.net/underscorejs/1.6.0/underscore-min.js"></script>
-	<script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-	<script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
-	<script src="//code.highcharts.com/highcharts.js"></script>
-	<script src="//cdnjs.cloudflare.com/ajax/libs/tooltipster/3.0.5/js/jquery.tooltipster.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/underscorejs/1.6.0/underscore-min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
+	<script src="https://code.highcharts.com/highcharts.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/tooltipster/3.0.5/js/jquery.tooltipster.min.js"></script>
 	<script src="js/data.js"></script>
 	<script src="js/script.js"></script>
 	<script src="js/charts.js"></script>
-	
-	<script>
-	$("#donateLink").click(function() {
-	    var pos = $(this).position();
-	
-	    // .outerWidth() takes into account border and padding.
-	    var width = $(this).outerWidth();
-	
-	    //show the menu directly over the placeholder
-	    $("#donate").css({
-	        position: "absolute",
-	        top: pos.top + "px",
-	        left: (pos.left + width) + "px"
-	    }).toggle();
-	});
-	
-	$("#closeDonate").click(function(){
-		$("#donate").hide();
-	})
-	</script>
 </html>
           
