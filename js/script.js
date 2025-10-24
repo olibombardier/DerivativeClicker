@@ -3,7 +3,10 @@ Rollover hilarious jokes/stats
 Reset currency buyables: change click improver to reset curr buyable, ticks between builds decrease, upgrades influenced by certain buildings
 */
 
-var player = deepObjCopy(startPlayer);
+import { startPlayer, globalMult } from './data.js';
+import { reactive } from 'vue';
+
+export var player = reactive(deepObjCopy(startPlayer));
 
 var isActive = true;
 
@@ -39,7 +42,7 @@ function addProofs(proofs){
 }
 
 //function to display values
-function displayNum(num, ifMoney){
+export function displayNum(num, ifMoney){
 	displayNum.suffixes = ["K", "M", "B", "T", "Qa", "Qt", "Sx", "Sp", "Oc", "Nn", "Dc", "UDc", "DDc", "TDc", "QaDc", "QtDc", "SxDc", "SpDc", "ODc", "NDc", "Vi", 
 						   "UVi", "DVi", "TVi", "QaVi", "QtVi", "SxVi", "SpVi", "OcVi", "NnVi", "Tg", "UTg", "DTg", "TTg", "QaTg", "QtTg", "SxTg", "SpTg", "OcTg", "NnTg", "Qd",
 						   "UQd", "DQd", "TQd", "QaQd", "QtQd", "SxQd", "SpQd", "OcQd", "NnQd", "Qq", "UQq", "DQq", "TQq", "QaQq", "QtQq", "SxQq", "SpQq", "OcQq", "NnQq", "Sg"]
@@ -155,8 +158,6 @@ function save() {
 	
 	var d = new Date();
 	$("#lastSave").html(d.toLocaleTimeString());
-	
-	ga('send', 'event', 'save', 'click', 'save'); //analytics
 }
 
 function load() {
@@ -308,34 +309,33 @@ function infiniReset(){
 
 
 //templates
-var moneyTableTemplate = _.template($("#moneyTableTemplate").html());
-var inventoryButtonTemplate = _.template($("#inventoryTemplate").html());
-var inventoryTemplate = _.template($("#inventoryTemplate").html());
-var row5Template = _.template($("#row5Template").html())
-var row6Template = _.template($("#row6Template").html())
-var row7Template = _.template($("#row7Template").html())
-var upgradesTemplate = _.template($("#upgradesTemplate").html());
-var statsTemplate = _.template($("#statsTemplate").html());
-var prestigeTemplate = _.template($("#prestigeTemplate").html());
-var infiniTemplate = _.template($("#infiniTemplate").html());
+var inventoryTemplate = $("#inventoryTemplate").html();
+var row5Template = $("#row5Template").html()
+var row6Template = $("#row6Template").html()
+var row7Template = $("#row7Template").html()
+var upgradesTemplate = $("#upgradesTemplate").html()
+var statsTemplate = $("#statsTemplate").html()
+var prestigeTemplate = $("#prestigeTemplate").html()
+var infiniTemplate = $("#infiniTemplate").html()
 
-function makeInventoryButton(params) {
-	
-}
 
 //functions that update stuff onscreen
-function updateMoney() {
-	var newMoneyTable = moneyTableTemplate({money: displayNum(player.money, true), moneyPerSecond: displayNum(player.moneyPerSecond, true), netMoneyPerSecond: displayNum(player.netMoneyPerSecond, true), 
-											proofs: displayNum(player.proofs, false), proofsPerSecond: displayNum(player.proofsPerSecond, false), moneyPerClick: displayNum(player.moneyPerClick * player.clickPower, true), 
-											tickLength: parseFloat(player.updateInterval * player.timeMult).toFixed(0), timeMult: displayNum(player.timeMult, true), moneyPerAutoclick: displayNum(player.moneyPerAutoclick, true)});
-
-	$("#info").html(newMoneyTable);
-}
-
 function updateInventory() {
-	var firstRows = inventoryTemplate({deriv1Owned: displayNum(player.buildings[0].owned, false), deriv1Cost: displayNum(player.buildings[0].moneyCost, true), deriv1Manual: displayNum(player.buildings[0].manual, false), deriv1Power: displayNum(0.05 * player.mult[0] * globalMult[0], true),
-										deriv2Owned: displayNum(player.buildings[5].owned, false), deriv2Cost: displayNum(player.buildings[5].moneyCost, true), deriv2Manual: displayNum(player.buildings[5].manual, false), deriv2Power: displayNum(Math.round(player.mult[1] * globalMult[1]), false),
-										deriv3Owned: displayNum(player.buildings[10].owned, false), deriv3Cost: displayNum(player.buildings[10].moneyCost, true), deriv3Manual: displayNum(player.buildings[10].manual, false), deriv3Power: displayNum(Math.round(player.mult[2] * globalMult[2]), false),
+	var firstRows = inventoryTemplate({
+		deriv1Owned: displayNum(player.buildings[0].owned, false), 
+		deriv1Cost: displayNum(player.buildings[0].moneyCost, true), 
+		deriv1Manual: displayNum(player.buildings[0].manual, false), 
+		deriv1Power: displayNum(0.05 * player.mult[0] * globalMult[0], true),
+
+		deriv2Owned: displayNum(player.buildings[5].owned, false), 
+		deriv2Cost: displayNum(player.buildings[5].moneyCost, true), 
+		deriv2Manual: displayNum(player.buildings[5].manual, false), 
+		deriv2Power: displayNum(Math.round(player.mult[1] * globalMult[1]), false),
+
+		deriv3Owned: displayNum(player.buildings[10].owned, false), 
+		deriv3Cost: displayNum(player.buildings[10].moneyCost, true), 
+		deriv3Manual: displayNum(player.buildings[10].manual, false), 
+		deriv3Power: displayNum(Math.round(player.mult[2] * globalMult[2]), false),
 										deriv4Owned: displayNum(player.buildings[15].owned, false), deriv4MoneyCost: displayNum(player.buildings[15].moneyCost, true), deriv4WidgetCost: displayNum(player.buildings[15].proofCost, false), deriv4Manual: displayNum(player.buildings[15].manual, false), deriv4Power: displayNum(Math.round(player.mult[3] * globalMult[3]), false),
 										combinatoricsOwned: displayNum(player.buildings[1].owned, false), combinatoricsCost: displayNum(player.buildings[1].moneyCost, true), combinatoricsManual: displayNum(player.buildings[1].manual, false), combinatoricsPower: displayNum(Math.round(player.mult[0] * globalMult[0]), false),
 										probabilityOwned: displayNum(player.buildings[6].owned, false), probabilityCost: displayNum(player.buildings[6].moneyCost, true), probabilityManual: displayNum(player.buildings[6].manual, false), probabilityPower: displayNum(Math.round(player.mult[1] * globalMult[1]), false),
@@ -650,7 +650,6 @@ function updateInfini(){
 }
 
 function updateAll(){
-    updateMoney();
     updateInventory();
     updateUpgrades();
     updateStats();
@@ -661,7 +660,7 @@ function updateAll(){
 }
 
 //this is a function to click the money button: allows auto button clicking
-function moneyButtonClick(amount) {
+export function moneyButtonClick(amount) {
 	var ifUpdate = false;
 	addMoney(player.moneyPerClick * amount);
 	player.clickTracker += amount;
@@ -688,7 +687,6 @@ function moneyButtonClick(amount) {
     }
         
 	player.moneyPerAutoclick = player.upgrades[0] * player.moneyPerClick;
-	updateMoney();
 	if(ifUpdate) updateInventory();
 }
 
@@ -794,11 +792,6 @@ $(document).ready(function(){
 	calcGlobalMult();
 	
     updateAll();
-  
-	$("#moneyButton").click(function(){
-		moneyButtonClick(player.clickPower);
-		player.totalManualClicks += player.clickPower;
-	});
 });
 
 //function to buy buildings: onclick events
@@ -854,7 +847,6 @@ function buyBuilding(index){
 				break;
 		}
 	}
-	updateMoney();
 	updateInventory();
 }			
   
@@ -883,7 +875,6 @@ function buyTierUpgrade(index){
 		calcMult(index + 1);
 		
 		updateUpgrades();
-		updateMoney();
 	}
 }
 
@@ -910,7 +901,6 @@ function buyUpgrade(index) {
 		if (index == 1)	player.clickPower += numToBuy;
 
 		updateUpgrades();
-		updateMoney();
 	}
 }
 
@@ -1002,12 +992,12 @@ var update = function(){
 	
 	do{
 		//adds money
-		addMoney(player.buildings[0].owned * player.deriv1Money * player.mult[0] * globalMult[0] * player.timeMult);
-		addMoney(player.buildings[2].owned * 2 * player.mult[0] * globalMult[0] * player.timeMult);
+		addMoney(player.buildings[0].getOwned() * player.deriv1Money * player.mult[0] * globalMult[0] * player.timeMult);
+		addMoney(player.buildings[2].getOwned() * 2 * player.mult[0] * globalMult[0] * player.timeMult);
 		
 		//checks if enough money to add full amount of proofs: if so, adds proofs, otherwise, adds as many proofs as possible
-		if(player.money >= player.buildings[1].owned * player.costPerProof * player.mult[0] * globalMult[0] * player.timeMult){
-			addProofs(player.buildings[1].owned * player.mult[0] * globalMult[0] * player.timeMult);
+		if(player.money >= player.buildings[1].getOwned() * player.costPerProof * player.mult[0] * globalMult[0] * player.timeMult){
+			addProofs(player.buildings[1].getOwned() * player.mult[0] * globalMult[0] * player.timeMult);
 		}
 		else addProofs(Math.floor(player.money / player.costPerProof));
 		
@@ -1084,28 +1074,12 @@ var update = function(){
 		infiniReset();
 	}
 	
-	
-	//checks active tab, updates appropriate things
-	var activeTab = $("#tabs").tabs("option", "active");
-	switch(activeTab){
-		case 0:
-			updateInventory();
-			break;
-			
-		case 1:
-			updateUpgrades();
-			break;
-		
-		case 2:
-			updatePrestige();
-			break;
-		
-		case 4:
-			updateStats();
-			updateAchievements();
-			break;
-	}
-	updateMoney();
+
+	/*updateInventory();
+	updateUpgrades();
+	updatePrestige();
+	updateStats();
+	updateAchievements();*/
 	
 	update.before = new Date();
 	
@@ -1120,29 +1094,19 @@ setInterval(save, 60000);
 
 //stuff that happens every ten ticks (i.e. inventory additions)
 function inventoryAdder(amount){
-    if(amount < 250){
-        while(amount > 0){
-        	player.mathematiciansToNextCurr -= Math.round(player.buildings[9].owned * player.mult[1] * globalMult[1]);
-        	
-        	for(var i = 0; i < player.buildings.length - 5; i++){
-        		switch(i % 5){
-        			case 0:
-        			case 1:
-        			case 4:
-        				player.buildings[i].owned += Math.round(player.buildings[i+5].owned * player.mult[Math.floor(i/5) + 1] * globalMult[Math.floor(i/5) + 1]);
-        				break;
-        			case 2:
-        				player.buildings[i].owned += Math.round(3 * player.buildings[i+5].owned * player.mult[Math.floor(i/5) + 1] * globalMult[Math.floor(i/5) + 1]);
-        				break;
-        			default:
-        				break;
-        		}
-        	}
-        	amount--;
-        }
-    }
-    else{
-        player.mathematiciansToNextCurr -= Math.round(player.buildings[9].owned * player.mult[1] * globalMult[1] * amount);
+    //if(amount < 250){
+	while(amount > 0){
+		player.mathematiciansToNextCurr -= Math.round(player.buildings[4].buildings[1].owned * player.mult[1] * globalMult[1]);
+		
+		for (const column of player.buildings) {
+			column.generateBuidings();
+		}
+		
+		amount--;
+	}
+    //}
+    /*else{
+        player.mathematiciansToNextCurr -= Math.round(player.buildings[4].buildings[1].owned * player.mult[1] * globalMult[1] * amount);
         
         for(var i = 0; i < player.buildings.length - 5; i++){
             switch(i % 5){
@@ -1159,5 +1123,5 @@ function inventoryAdder(amount){
                     
             }
         }
-    }
+    }*/
 }

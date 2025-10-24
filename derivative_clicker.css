@@ -11,13 +11,13 @@ body {
 	height: 100%;
 }
 
-#navbar {
+.navbar {
 	margin-left: auto;
 	margin-right: auto;
 	text-align: center;
 }
 
-#navbar a {
+.navbar a {
 	text-decoration: none;
 }
 
@@ -60,14 +60,23 @@ h1, h2, h3 {
 	margin-bottom: -8px;
 }
 
-#moneyTable {
-	float: left;
+.moneyTable {
 	display: inline-block;
 }
 
-#moneyTable2 {
-	float: right;
-	display: inline-block;
+.moneyTable table{
+	column-gap: 1em;
+}
+
+.moneyTable td.label{
+	text-align: start;
+	padding-inline-start: 0.75em;
+}
+
+.moneyTable td.value{
+	text-align: end;
+	font-weight: bold;
+	padding-inline-end: 0.75em;
 }
 
 #inventoryTable, #row5, #row6, #row7{

@@ -9,69 +9,63 @@
 		<meta charset="UTF-8">
 	</head>
 <body>
-	<div id="container">
-		<div id="navbar"><a href="newplayer.html" target="_newtab">New Player Guide</a> | <a href="changelog.txt" target="_newtab">Changelog</a> | <a href="http://www.reddit.com/r/derivclicker/" target="_newtab">Subreddit</a> | <a href="https://github.com/olibombardier/DerivativeClicker/tree/gh-pages" target="_newtab">Github</a>
+	<script type="text/template" id="inventoryButtonTemplate">
+		<td id="deriv1" class="button" onmousedown="buyBuilding('test')">
+			<h3>{{title}}</h3>
+			<p>{{power}}{{unit}}/tick</p>
+			<p>Costs {{costsText}}</p>
+			<p>Owned: {{ building.owned }} ({{ building.manual }})</p>
+		</td>
+	</script>
+	<div id="app">
+		<div class="navbar"><a href="newplayer.html" target="_newtab">New Player Guide</a> | <a href="changelog.txt" target="_newtab">Changelog</a> | <a href="http://www.reddit.com/r/derivclicker/" target="_newtab">Subreddit</a> | <a href="https://github.com/olibombardier/DerivativeClicker/tree/gh-pages" target="_newtab">Github</a></div>
 		<h1 id="header">Derivative Clicker</h1>
 		<div id="infoContainer">
-			<div class="button" id="moneyButton"><h3 id="moneyButtonText">Click to gain money</h3></div>
-			<div id="info"></div>
-		</div>
-		<!--INFO TABLE-->
-		<script type="text/template" id="moneyTableTemplate">
-		  	<div id="moneyTable">
-		  		<table>
-					<tr>
-						<td>Money:</td>
-						<td>$<%= money %></td>
-						<td class="spacer"></td>
-						<td class="spacer"></td>
-						<td>Proofs:</td>
-						<td><%= proofs %></td>
-					</tr>
-					<tr>
-						<td>Money/tick:</td>
-						<td>$<%= moneyPerSecond %></td>
-						<td class="spacer"></td>
-						<td class="spacer"></td>
-						<td>Proofs/tick:</td>
-						<td><%= proofsPerSecond %></td>
-					</tr>
-					<tr>
-						<td>Net money/tick:</td>
-						<td>$<%= netMoneyPerSecond %></td>
-						<td class="spacer"></td>
-						<td class="spacer"></td>
-						<td>Cost/proof:</td>
-						<td>$5.00</td>
-					</tr>
-				</table>
-			</div>
-			<div id="moneyTable2">
+			<div class="button" id="moneyButton" @click="onMoneyClick"><h3 id="moneyButtonText">Click to gain money</h3></div>
+			<div class="moneyTable">
+				<!--INFO TABLE-->
 				<table>
 					<tr>
-						<td id="mPC" colspan=5>Money per manual click: $<%= moneyPerClick %></td>
+						<td class="label">Money:</td>
+						<td class="value">${{ displayNum(player.money, true) }}</td>
+						<td class="label">Proofs:</td>
+						<td class="value">{{ displayNum(player.proofs, false) }}</td>
+						<td class="label">Money per manual click:</td>
+						<td class="value">${{displayNum(player.moneyPerClick, true)}}</td>
 					</tr>
 					<tr>
-						<td id="mPAC" colspan=5>Money per autoclick: $<%= moneyPerAutoclick %></td>
+						<td class="label">Money/tick:</td>
+						<td class="value">${{ displayNum(player.moneyPerSecond, true) }}</td>
+						<td class="label">Proofs/tick:</td>
+						<td class="value">{{ displayNum(player.proofsPerSecond, false) }} </td>
+						<td class="label">Money per autoclick:</td>
+						<td class="value">${{displayNum(player.moneyPerAutoclick, true)}} </td>
 					</tr>
 					<tr>
-						<td id="tickLenCell" colspan="5">Tick length: <%= tickLength %> ms / <%= timeMult %></td>
+						<td class="label">Net money/tick:</td>
+						<td class="value">${{ displayNum(player.netMoneyPerSecond, true) }}</td>
+						<td class="label">Cost/proof:</td>
+						<td class="value">$5.00</td>
+						<td class="label">Tick length:</td>
+						<td class="value">{{parseFloat(player.updateInterval * player.timeMult).toFixed(0)}} ms / {{displayNum(player.timeMult, true)}}</td>
+					
 					</tr>
 				</table>
 			</div>
-		</script>
+		</div>
 		<!-- Start Tabs -->
+		 <nav class="navbar">
+			<a @click="changeTab('inventory')" href="#inventory">Inventory</a> | 
+			<a @click="changeTab('upgrades')" href="#upgrades">Upgrades</a> | 
+			<a @click="changeTab('prestige')" href="#prestige">Prestige</a> | 
+			<a @click="changeTab('options')" href="#options">Options</a> | 
+			<a @click="changeTab('stats')" href="#stats">Statistics</a>
+		 </nav>
 		<div id="tabs">
-			<ul>
-				<li onclick="updateInventory();"><a href="#inventory">Inventory</a></li>
-				<li onclick="updateUpgrades();"><a href="#upgradesContainer">Upgrades</a></li>
-				<li onclick="updatePrestige();"><a href="#prestigeContainer">Prestige</a></li>
-				<li><a href="#options">Options</a></li>
-				<li onclick="updateStats();"><a href="#stats">Statistics</a></li>
-			</ul>
+			{{currentTab}}
 			<!-- End Tabs -->
 			<!-- Begin Inventory tab -->
-			<div id="inventory">
+			<div id="inventory" v-if="currentTab == 'inventory'">
 				<div id="tableContainer">
 					<div id="firstRows"></div>
 					<div id="row5"></div>
@@ -81,14 +75,7 @@
 				<div id="numToBuyContainer"><p>Enter number to buy at once(currently <span id="currentNumToBuy" class="strong"></span>): <input type="number" id="numToBuy"><span class="buttonLit submitNumToBuy" onclick="getNumToBuy($('#numToBuy').val())">Submit</span></p>
 				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p></div>
 			</div>
-			<script type="text/template" id="inventoryButtonTemplate">
-				<td id="deriv1" class="button" onmousedown="buyBuilding(<%= buildingId %>)">
-					<h3><%= title %></h3>
-					<p><%= power %><%= unit %>/tick</p>
-					<p>costs $<%= costs %></p>
-					<p>Owned: <%= owned %> (<%= manual %>)</p>
-				</td>
-			</script>
+
 			<script type="text/template" id="inventoryTemplate">
 				<table id="inventoryTable">
 					<!--------- 
@@ -345,7 +332,7 @@
 			</script>
 			<!-- End Inventory Tab -->
 			<!-- Begin Upgrades Tab -->
-			<div id="upgradesContainer">
+			<div id="upgradesContainer" v-if="currentTab == 'upgrades'">
 				<div id="upgrades"></div>
 				<div id="numToBuyContainer2"><p>Enter number to buy at once(currently <span id="currentNumToBuy2" class="strong"></span>): <input type="number" id="numToBuy2"><span class="buttonLit submitNumToBuy" onclick="getNumToBuy($('#numToBuy2').val())">Submit</span></p>
 				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p></div>
@@ -455,7 +442,7 @@
 			</script>
 			<!-- End Upgrades Tab -->
 			<!-- Begin Options Tab -->
-			<div id="options">
+			<div id="options"  v-if="currentTab == 'options'">
 				<table id="optionTable">
 					<tr>
 						<td class="buttonLit option" id="wipe" onclick="wipe()">Wipe Save</td>
@@ -498,7 +485,7 @@
 			</div>
 			<!-- End Options Tab -->
 			<!-- Begin Stats Tab -->
-			<div id="stats">
+			<div id="stats"  v-if="currentTab == 'stats'">
 				<div id="statAchievementContainer">
 					<div id="statContainer"></div>
 					<p class="strong">Achievements (<span id="numAchievementsEarned"></span> / <span id="numAchievementsTotal"></span>)</p>
@@ -547,7 +534,7 @@
 				</table>
 			</script>
 			<!-- End Stats Tab -->
-			<div id="prestigeContainer">
+			<div id="prestigeContainer"  v-if="currentTab == 'prestige'">
 				<div class="buttonLit" id="reset" onmousedown="reset(JSON.parse($(&quot;#resetTier&quot;).val()))">Reset</div>
 				Reset to gain various bonuses. Choose tier: 
 				<select id="resetTier">
@@ -692,16 +679,49 @@
 		</script>
 		<!-- End Tab Content -->
 	</div>
+	
 	<p id="bottom">Version <span id="version"></span></p>
 	
-	<script src="js/building.js"></script>
-	<script src="https://cdn.jsdelivr.net/underscorejs/1.6.0/underscore-min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
 	<script src="https://code.highcharts.com/highcharts.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/tooltipster/3.0.5/js/jquery.tooltipster.min.js"></script>
-	<script src="js/data.js"></script>
-	<script src="js/script.js"></script>
 	<script src="js/charts.js"></script>
+	<script src="js/building.js"></script>
+
+	<script type="importmap">
+	{
+		"imports": {
+		"vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+		}
+	}
+	</script>
+	<script type="module">
+		import { createApp, ref } from 'vue';
+
+		import BuildingButton from './js/components/button.js';
+
+		import { player, displayNum, moneyButtonClick } from './js/script.js'
+
+		createApp({
+			setup() {
+				const currentTab = ref("inventory");
+
+				function changeTab(newTab){
+					currentTab.value = newTab;
+				}
+
+
+				function onMoneyClick(){
+					moneyButtonClick(player.clickPower);
+					player.totalManualClicks += player.clickPower;
+				};
+
+				return { player, currentTab, changeTab, onMoneyClick, displayNum };
+			}
+		})
+			.component('BuildingButton', BuildingButton)
+			.mount('#app')
+	</script>
 </html>
           

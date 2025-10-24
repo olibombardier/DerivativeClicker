@@ -1,4 +1,6 @@
-var startPlayer = {
+export const versionNum = 0.4;
+
+export const startPlayer = {
 	//currencies
 	money: 0.1,
 	moneyPerSecond: 0,
@@ -25,13 +27,53 @@ var startPlayer = {
 	25: deriv6, 26: geometry, 27: dean of architecture, 28: lab manager, 29: leonhard euler
 	30: deriv7, 31: arithmetic, 32: chancellor, 33: research lab, 34: isaac newton
 	*/
-	buildings: [new Building(1.1, 0.1, 0), new Building(1.1, 25000, 0), new Building(1.3, 0, 3), new Building(1.1, 5, 0), new Building(1.05, 1000, 0),
-				 new Building(1.2, 500, 0), new Building(1.3, 20000000, 0), new Building(1.8, 0, 20000), new Building(1.2, 1000, 0), new Building(1.2, 100000000, 0),
-				 new Building(1.3, 20000, 0), new Building(1.8, 1000000000, 0), new Building(2.5, 0, 1000000), new Building(1.4, 100000, 0), new Building(1.5, 10000000000000, 0),
-				 new Building(1.5, 1000000, 1000), new Building(2.5, 500000000000, 0), new Building(4, 0, 30000000), new Building(2, 10000000, 0), new Building(2, 1000000000000000000, 0),
-				 new Building(2, 200000000, 500000), new Building(3, 20000000000000, 0), new Building(5, 0, 1000000000), new Building(2.7, 10000000000, 0), new Building(3, 100000000000000000000000, 0),
-				 new Building(2.3, 50000000000, 25000000), new Building(3.5, 10000000000000000, 0), new Building(6, 0, 300000000000), new Building(3.2, 10000000000000, 0), new Building(3.5, 10000000000000000000000000, 0),
-				 new Building(2.7, 1000000000000, 1000000000), new Building(4, 500000000000000000, 0), new Building(8, 0, 10000000000000), new Building(3.7, 1000000000000000, 0), new Building(4, 1000000000000000000000000000, 0)],
+	buildings: [
+		new BuildingColumn("$/ticks", [
+			new Building(1.1, 0.1, 0, "1st derivative"),
+			new Building(1.2, 500, 0, "2nd derivative"),
+			new Building(1.3, 20000, 0, "3rd derivative"),
+			new Building(1.5, 1000000, 1000, "4th derivative"),
+			new Building(2.0, 200000000, 500000, "5th derivative"),
+			new Building(2.3, 50000000000, 25000000, "6th derivative"),
+			new Building(2.7, 1000000000000, 1000000000, "7th derivative"),
+		]),
+		new BuildingColumn(" proofs/ticks", [
+			new Building(1.1, 25000, 0, "Combinatronics"),
+			new Building(1.3, 20000000, 0, "Probability"),
+			new Building(1.8, 1000000000, 0, "Number Theories"),
+			new Building(2.5, 500000000000, 0, "Calculus"),
+			new Building(3,   20000000000000, 0, "Algebra"),
+			new Building(3.5, 10000000000000000, 0, "Geometry"),
+			new Building(4,   500000000000000000, 0, "Arithmetic"),
+		]),
+		new BuildingColumn("$/ticks", [
+			new Building(1.3, 0, 3, "Computers"),
+			new Building(1.8, 0, 20000, "Assembly Line"),
+			new Building(2.5, 0, 1000000, "Factory"),
+			new Building(4, 0, 30000000, "Factory Architect"),
+			new Building(5, 0, 1000000000, "Desing School"),
+			new Building(6, 0, 300000000000, "Dean of Architecture"),
+			new Building(8, 0, 10000000000000, "Chancellor"),
+		]),
+		new BuildingColumn("$/clicks", [
+			new Building(1.1, 5, 0, "High Schooler"),
+			new Building(1.2, 1000, 0),
+			new Building(1.4, 100000, 0),
+			new Building(2, 10000000, 0),
+			new Building(2.7, 10000000000, 0), 
+			new Building(3.2, 10000000000000, 0), 
+			new Building(3.7, 1000000000000000, 0), 
+		]),
+		new BuildingColumn("!Faster ticks", [
+				new Building(1.05, 1000, 0, "Mathematicians", "Faster ticks"),
+				new Building(1.2, 100000000, 0),
+				new Building(1.5, 10000000000000, 0),
+				new Building(2, 1000000000000000000, 0),
+				new Building(3, 100000000000000000000000, 0),
+				new Building(3.5, 10000000000000000000000000, 0),
+				new Building(4, 1000000000000000000000000000, 0)
+		]),
+	],
 
 	/* upgrades: indexes
 	tier upgrades: 0: tier 1 upgrade, 1: tier 2 upgrade, 2: tier 3 upgrade, 3: tier 4 upgrade, 4: tier 5 upgrade, 5: tier 6 upgrade, 6: tier 7 upgrade
@@ -114,7 +156,7 @@ var startPlayer = {
 	versionNum: versionNum
 };
 
-var resetPlayer = {
+export const resetPlayer = {
 	money: 0.1,
 	moneyPerSecond: 0,
 	netMoneyPerSecond: 0,
@@ -145,7 +187,7 @@ var resetPlayer = {
 	mathematicianCurrPerTick: 0
 }
 
-var infiniResetPlayer = {
+export const infiniResetPlayer = {
 	money: 0.1,
 	moneyPerSecond: 0,
 	netMoneyPerSecond: 0,
@@ -195,11 +237,9 @@ var infiniResetPlayer = {
 	resetCurr: [0, 0, 0, 0, 0, 0, 0]
 }
 
-var versionNum = 0.341;
-
 //these variables hold constants between plays
-var upgradeCostFactor = [1.5, 100];
+export var upgradeCostFactor = [1.5, 100];
 
-var globalMult = [1, 1, 1, 1, 1, 1, 1];
+export var globalMult = [1, 1, 1, 1, 1, 1, 1];
 
-var numTiers = 7;
+export var numTiers = 7;
