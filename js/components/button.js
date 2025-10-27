@@ -1,7 +1,5 @@
 ﻿import { computed } from 'vue'
 
-const template = document.getElementById("inventoryButtonTemplate").innerHTML;
-
 export default{
     props: ['title', 'power', 'unit', 'building'],
     setup(props) {
@@ -17,5 +15,14 @@ export default{
 
         return {costsText, unit: props.unit, power: props.power, title: props.title };
     },
-    template
+    template: `
+    <template>
+		<td class="button" onmousedown="buyBuilding('test')">
+			<h3>{{title}}</h3>
+			<p>{{power}}{{unit}}/tick</p>
+			<p>Costs {{costsText}}</p>
+			<p>Owned: {{ building.owned }} ({{ building.manual }})</p>
+		</td>
+	</template>
+    `
 }

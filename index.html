@@ -9,14 +9,6 @@
 		<meta charset="UTF-8">
 	</head>
 <body>
-	<script type="text/template" id="inventoryButtonTemplate">
-		<td id="deriv1" class="button" onmousedown="buyBuilding('test')">
-			<h3>{{title}}</h3>
-			<p>{{power}}{{unit}}/tick</p>
-			<p>Costs {{costsText}}</p>
-			<p>Owned: {{ building.owned }} ({{ building.manual }})</p>
-		</td>
-	</script>
 	<div id="app">
 		<div class="navbar"><a href="newplayer.html" target="_newtab">New Player Guide</a> | <a href="changelog.txt" target="_newtab">Changelog</a> | <a href="http://www.reddit.com/r/derivclicker/" target="_newtab">Subreddit</a> | <a href="https://github.com/olibombardier/DerivativeClicker/tree/gh-pages" target="_newtab">Github</a></div>
 		<h1 id="header">Derivative Clicker</h1>
@@ -72,7 +64,7 @@
 					<div id="row6"></div>
 					<div id="row7"></div>
 				</div>
-				<div id="numToBuyContainer"><p>Enter number to buy at once(currently <span id="currentNumToBuy" class="strong"></span>): <input type="number" id="numToBuy"><span class="buttonLit submitNumToBuy" onclick="getNumToBuy($('#numToBuy').val())">Submit</span></p>
+				<div id="numToBuyContainer"><p>Enter number to buy at once(currently <span class="strong">{{ player.numToBuy}}</span>): <input type="number" id="numToBuy" v-model="player.numToBuy" min="1"/></p>
 				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p></div>
 			</div>
 
@@ -438,7 +430,7 @@
 							Increases power of manual clicks by 1. <span class="strong">Current power: <%= clickPower %></span>
 						</td>
 					</tr>
-				</table>							
+				</table>
 			</script>
 			<!-- End Upgrades Tab -->
 			<!-- Begin Options Tab -->
@@ -678,9 +670,9 @@
 			Infini-currency: <%= infiniCurr %>
 		</script>
 		<!-- End Tab Content -->
+		<p id="bottom">Version {{ player.versionNum }}</p>
 	</div>
 	
-	<p id="bottom">Version <span id="version"></span></p>
 	
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
@@ -697,7 +689,7 @@
 	}
 	</script>
 	<script type="module">
-		import { createApp, ref } from 'vue';
+		import { createApp, ref, onMounted  } from 'vue';
 
 		import BuildingButton from './js/components/button.js';
 
@@ -711,11 +703,16 @@
 					currentTab.value = newTab;
 				}
 
-
 				function onMoneyClick(){
 					moneyButtonClick(player.clickPower);
 					player.totalManualClicks += player.clickPower;
 				};
+
+				onMounted(() => {
+					if(window.location.hash){
+						changeTab(window.location.hash);
+					}
+				});
 
 				return { player, currentTab, changeTab, onMoneyClick, displayNum };
 			}
